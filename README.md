@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Attendance
 
-## Getting Started
+GPS punch in/out, daily activity sheets, expense claims, and a simple payroll view.
 
-First, run the development server:
+Stack: **Next.js + TypeScript + Tailwind + Supabase** (same idea as the sports booking app, **separate** project).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Setup
+
+1. `.env.local` (already set for the Attendance app project):
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://tvgljkqpfpccdxhnkski.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_publishable_anon_key
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=your_vapid_public_key
+VAPID_PRIVATE_KEY=your_vapid_private_key
+VAPID_SUBJECT=mailto:admin@company.test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Generate a VAPID pair with `npx web-push generate-vapid-keys`. Restart `npm run dev` after changing env.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. In Supabase: **SQL Editor → New query**, paste [`db/schema.sql`](db/schema.sql), click **Run**. If the project was already set up, also run [`db/device-lock.sql`](db/device-lock.sql) and [`db/push.sql`](db/push.sql).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Start the app:
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000) and sign in.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Admin: `admin@company.test`
+- Manager: `meera@company.test`
+- Staff: `riya@company.test` or `arjun@company.test`
+- Password: `attend123`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Admin and manager land on Team. Employees land on Punch. Punches, activity, and expenses save in this Supabase project.
 
-## Deploy on Vercel
+## Rules (Asia/Kolkata)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Shift start `10:00`, grace `15` minutes → punch after `10:15` is **late**
+- First punch at or after `13:00`, or worked time under 4 hours, is **half day**
+- Late penalty ₹200; half day pays 50% of daily rate
+- Approved expenses are added to payroll
+- Device lock is currently off while testing
+- Admin and manager see login/logout in the bell. Enable **phone alerts** there to get the same message as a push notification.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Phone push
+
+Web push is free. Manager or admin must allow notifications on that browser/phone.
+
+- Desktop Chrome / Android Chrome: open the site, sign in, tap the bell, **Enable phone alerts**
+- iPhone: Share → Add to Home Screen, open the installed app, then enable alerts
+- HTTPS is required except on `localhost`
