@@ -11,8 +11,8 @@ type PushRow = {
 export async function POST(request: Request) {
   const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   const privateKey = process.env.VAPID_PRIVATE_KEY;
-  const subject = process.env.VAPID_SUBJECT || "mailto:admin@company.test";
-  if (!publicKey || !privateKey) {
+  const subject = process.env.VAPID_SUBJECT;
+  if (!publicKey || !privateKey || !subject) {
     return Response.json({ error: "Push is not configured" }, { status: 500 });
   }
 

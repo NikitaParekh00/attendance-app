@@ -9,11 +9,11 @@ Stack: **Next.js + TypeScript + Tailwind + Supabase** (same idea as the sports b
 1. `.env.local` (already set for the Attendance app project):
 
 ```
-NEXT_PUBLIC_SUPABASE_URL=https://tvgljkqpfpccdxhnkski.supabase.co
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_publishable_anon_key
 NEXT_PUBLIC_VAPID_PUBLIC_KEY=your_vapid_public_key
 VAPID_PRIVATE_KEY=your_vapid_private_key
-VAPID_SUBJECT=mailto:admin@company.test
+VAPID_SUBJECT=mailto:you@example.com
 ```
 
 Generate a VAPID pair with `npx web-push generate-vapid-keys`. Restart `npm run dev` after changing env.
@@ -52,3 +52,5 @@ Web push is free. Manager or admin must allow notifications on that browser/phon
 - Desktop Chrome / Android Chrome: open the site, sign in, tap the bell, **Enable phone alerts**
 - iPhone: Share → Add to Home Screen, open the installed app, then enable alerts
 - HTTPS is required except on `localhost`
+
+On Netlify, keep `VAPID_PRIVATE_KEY` marked as a secret. `NEXT_PUBLIC_*` values are public by design; [`netlify.toml`](netlify.toml) excludes those names from secret scanning so the client bundle can include them.

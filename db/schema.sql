@@ -1,5 +1,4 @@
--- Attendance schema for project tvgljkqpfpccdxhnkski only.
--- Paste this entire file into Supabase SQL Editor and click Run.
+-- Attendance schema. Paste this entire file into the Attendance Supabase SQL Editor and click Run.
 
 create extension if not exists "pgcrypto";
 
